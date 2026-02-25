@@ -3,16 +3,13 @@
 void userinput(char *str, int maxLen);
 void printstr(char *str, int maxLen);
 
-void readfile();
+void writefile(char *input, int maxLen, char *filename);
 
 int main() {
-    char input[1000]={0};
-    FILE *store = fopen("inputstore","w");
-    userinput(input,sizeof(input));
-    if(store != NULL){
-        fputs(input,store);
-    }
-    fclose(store);
+    char input[]="testinput";
+    char filename[]="testfile.txt";
+    writefile(input, sizeof(input), filename);
+    return 0;
 }
 
 //获取用户从键盘的输入
@@ -39,4 +36,14 @@ void printstr(char *str,int maxLen){
         printf("%c",str[i]);
         i++;
     }
+}
+
+//将用户输入的字符串写入文件 并在控制台输出 传入字符串 指定最大长度 以及文件名
+void writefile(char *input, int maxLen, char *filename){
+    FILE *store = fopen(filename,"w");
+    if(store != NULL){
+        fputs(input,store);
+        printstr(input,maxLen);
+    }
+    fclose(store);
 }
